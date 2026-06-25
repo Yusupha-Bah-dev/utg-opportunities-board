@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<!-- styles.css holds all visual tokens, layout, components, and new auth/modal rules -->
+<link rel="stylesheet" href="styles.css"/>
+<title>Sign In — UTG Opportunity Board</title>
+</head>
+<body>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     LOGIN / SIGN-UP PAGE
+     This file is completely standalone: no nav, no footer, no
+     app content. The auth gate is the only thing visible here.
+     script.js is included only for auth functions (doLogin,
+     doSignup, setAuthTab, authError, showToast).     
+══════════════════════════════════════════════════════════════ -->
+
+<!-- Full-screen centered card with a forest-green gradient background -->
+<div id="authGate">
+  <div class="auth-card">
+
+    <!-- Brand strip at the top of the card -->
+    <div class="auth-brand">
+      <span class="nav__badge">UTG</span>
+      <span class="bn">Opportunity Board</span>
+    </div>
+
+    <h1 class="auth-h1">Welcome, <em>Bantaba</em></h1>
+    <p class="auth-sub">
+      Sign in with your University of The Gambia student email to browse,
+      bookmark, and apply for opportunities.
+    </p>
+
+    <!-- Domain restriction notice -->
+    <div class="auth-domain-badge">
+      &#x1F512; Access limited to @utg.edu.gm student emails
+    </div>
+
+    <!-- Tab switcher: Sign in / Create account -->
+    <div class="auth-tabs">
+      <div class="auth-tab on" id="tabLogin"  onclick="setAuthTab('login')">Sign in</div>
+      <div class="auth-tab"   id="tabSignup"  onclick="setAuthTab('signup')">Create account</div>
+    </div>
+
+    <!-- ── SIGN IN FORM ──────────────────────────────────────── -->
+    <div id="formLogin">
+      <div class="auth-field">
+        <label for="li-email">UTG email</label>
+        <input id="li-email" type="email"    placeholder="yourname@utg.edu.gm" autocomplete="username"/>
+      </div>
+      <div class="auth-field">
+        <label for="li-pass">Password</label>
+        <input id="li-pass"  type="password" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;" autocomplete="current-password"/>
+      </div>
+      <!-- Error message shown by authError() in script.js -->
+      <p class="auth-err" id="li-err"></p>
+      <button class="btn btn-primary auth-submit" onclick="doLogin()">Sign in</button>
+    </div>
+
+    <!-- ── CREATE ACCOUNT FORM ───────────────────────────────── -->
+    <div id="formSignup" style="display:none">
+      <div class="auth-field">
+        <label for="su-name">Full name</label>
+        <input id="su-name"  type="text"      placeholder="Yusupha Bah"         autocomplete="name"/>
+      </div>
+      <div class="auth-field">
+        <label for="su-email">UTG email</label>
+        <input id="su-email" type="email"     placeholder="yourname@utg.edu.gm"  autocomplete="username"/>
+        <p class="auth-hint">Must end in @utg.edu.gm — how we confirm you are a UTG student.</p>
+      </div>
+      <div class="auth-field">
+        <label for="su-id">Student ID (optional)</label>
+        <input id="su-id"    type="text"      placeholder="UTG/2022/CS/045"/>
+      </div>
+      <div class="auth-field">
+        <label for="su-pass">Password</label>
+        <input id="su-pass"  type="password"  placeholder="At least 4 characters" autocomplete="new-password"/>
+      </div>
+      <p class="auth-err" id="su-err"></p>
+      <button class="btn btn-primary auth-submit" onclick="doSignup()">Create account</button>
+    </div>
+
+    <p class="auth-foot">University of The Gambia &middot; Your data stays on this device.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // On this page we only need auth functions from script.js.
+  // If the student is already logged in, skip the login page.
+  if (currentUser()) { window.location.href = 'index.html'; }
+
+  // Allow pressing Enter on the password fields to submit.
+  bindAuthEnter('li-pass',  doLogin);
+  bindAuthEnter('su-pass',  doSignup);
+</script>
+</body>
+</html>
